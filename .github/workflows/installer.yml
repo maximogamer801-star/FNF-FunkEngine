@@ -1,0 +1,95 @@
+name: Funk Engine Installer
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: HaxeFoundation/setup-haxe@v2
+        with:
+          haxe-version: 4.3.7
+
+      - name: Test release catalog validation
+        run: haxe -cp buildtool/source -cp tests -main ReleaseCatalogTests --interp
+
+      - name: Install pinned Haxe libraries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP\haxelib" | Out-Null
+          haxelib setup "$env:RUNNER_TEMP\haxelib"
+          haxelib install lime 8.1.2
+          haxelib install openfl 9.3.3
+
+      - name: Compile Haxe installer application
+        run: haxelib run lime build buildtool/Project.xml windows -release
+
+      - name: Package single-file Windows launcher
+        shell: pwsh
+        run: |
+          choco install nsis --version=3.12.0 --no-progress --yes
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $app = Join-Path $env:GITHUB_WORKSPACE "buildtool\bin\windows\bin\FunkEngineInstallerApp.exe"
+          $lime = Join-Path $env:GITHUB_WORKSPACE "buildtool\bin\windows\bin\lime.ndll"
+          if (-not (Test-Path $app -PathType Leaf)) { throw "Compiled installer application is missing: $app" }
+          if (-not (Test-Path $lime -PathType Leaf)) { throw "Lime native runtime is missing: $lime" }
+          $nsisPath = (Get-Command makensis.exe -ErrorAction SilentlyContinue).Source
+          if ([string]::IsNullOrWhiteSpace($nsisPath)) {
+            $candidate = Join-Path ${env:ProgramFiles(x86)} "NSIS\makensis.exe"
+            if (Test-Path $candidate -PathType Leaf) { $nsisPath = $candidate }
+          }
+          if ([string]::IsNullOrWhiteSpace($nsisPath)) { throw "NSIS compiler was not installed." }
+          & $nsisPath "/DAPP_EXE=$app" "/DLIME_NDLL=$lime" "/DOUTPUT_EXE=$env:GITHUB_WORKSPACE\dist\FunkEngineInstaller.exe" buildtool\installer.nsi
+          if ($LASTEXITCODE -ne 0) { throw "NSIS packaging failed with exit code $LASTEXITCODE." }
+          git archive --format=zip --output=dist\FunkEngine-source.zip $env:GITHUB_SHA
+          $sourceHash = (Get-FileHash dist\FunkEngine-source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$sourceHash  FunkEngine-source.zip" | Set-Content dist\SHA256SUMS.txt -Encoding ascii
+
+      - name: Upload Windows installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: funk-engine-installer-windows
+          path: |
+            dist/FunkEngineInstaller.exe
+            dist/FunkEngine-source.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+  publish-stable-release:
+    needs: build-windows
+    if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-') && vars.FUNK_ENGINE_INSTALLER_READY == 'true'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: funk-engine-installer-windows
+          path: dist
+
+      - name: Validate stable tag and publish assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ($env:GITHUB_REF_NAME -notmatch '^v\d+\.\d+\.\d+$') {
+            throw "Only stable semantic-version tags (vMAJOR.MINOR.PATCH) can be published."
+          }
+          gh release create $env:GITHUB_REF_NAME `
+            dist\FunkEngineInstaller.exe `
+            dist\FunkEngine-source.zip `
+            dist\SHA256SUMS.txt `
+            --title "Funk Engine $env:GITHUB_REF_NAME" `
+            --generate-notes `
+            --verify-tag

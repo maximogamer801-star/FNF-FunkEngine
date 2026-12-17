@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+	<app title="Funk Engine Installer" file="FunkEngineInstallerApp" main="BuildToolMain" version="0.51" />
+	<window width="1100" height="720" fps="30" background="#0C1018" resizable="true" />
+	<classpath name="../source" />
+	<classpath name="source" />
+	<haxedef name="funk_buildtool" />
+	<haxelib name="openfl" />
+</project>

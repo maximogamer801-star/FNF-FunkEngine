@@ -1,0 +1,61 @@
+{
+  "id": "alison_intro",
+  "presentation": "jrpg",
+  "lines": [
+    {
+      "speaker": "alison",
+      "expression": "happy",
+      "text": "¡Hola! Me alegra que hayas llegado a VS 7°A.",
+      "typingSpeed": 0.035
+    },
+    {
+      "speaker": "alison",
+      "expression": "curious",
+      "text": "¿Cómo quieres comenzar nuestra conversación?",
+      "typingSpeed": 0.04,
+      "choices": [
+        {
+          "id": "say_hello",
+          "text": "Saludar a Alison",
+          "nextLine": 2
+        },
+        {
+          "id": "ask_school",
+          "text": "Preguntar por el colegio",
+          "nextLine": 3
+        }
+      ]
+    },
+    {
+      "speaker": "alison",
+      "expression": "wink",
+      "presentation": "visual-novel",
+      "text": "¡Qué amable! Espero que disfrutes tu visita. Ahora estamos en modo Visual Novel.",
+      "typingSpeed": 0.035,
+      "nextLine": 4
+    },
+    {
+      "speaker": "alison",
+      "expression": "curious",
+      "presentation": "visual-novel",
+      "text": "El Colegio del Alba es el escenario de nuestras aventuras. ¿Listo para explorar?",
+      "typingSpeed": 0.04,
+      "nextLine": 4
+    },
+    {
+      "speaker": "alison",
+      "expression": "happy",
+      "presentation": "jrpg",
+      "text": "¡Perfecto! Ya cambiamos de vuelta al estilo JRPG. ¡Vamos a explorar!",
+      "typingSpeed": 0.035,
+      "events": [
+        {
+          "id": "demo.notice",
+          "params": {
+            "message": "Evento permitido de Alison ejecutado."
+          }
+        }
+      ]
+    }
+  ]
+}
