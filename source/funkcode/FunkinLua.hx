@@ -1,5 +1,5 @@
 #if LUA_ALLOWED
-package psychlua;
+package funkcode;
 
 import backend.WeekData;
 import backend.Highscore;
@@ -30,13 +30,13 @@ import states.FreeplayState;
 import substates.PauseSubState;
 import substates.GameOverSubstate;
 
-import psychlua.LuaUtils;
-import psychlua.LuaUtils.LuaTweenOptions;
+import funkcode.LuaUtils;
+import funkcode.LuaUtils.LuaTweenOptions;
 #if HSCRIPT_ALLOWED
-import psychlua.HScript;
+import funkcode.HScript;
 #end
-import psychlua.DebugLuaText;
-import psychlua.ModchartSprite;
+import funkcode.DebugLuaText;
+import funkcode.ModchartSprite;
 
 import flixel.input.keyboard.FlxKey;
 import flixel.input.gamepad.FlxGamepadInputID;

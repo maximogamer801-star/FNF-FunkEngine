@@ -1,4 +1,4 @@
-package psychlua;
+package funkcode;
 
 #if (!flash && sys)
 import flixel.addons.display.FlxRuntimeShader;

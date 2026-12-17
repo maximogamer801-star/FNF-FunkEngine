@@ -1,4 +1,4 @@
-package psychlua;
+package funkcode;
 
 import flixel.FlxObject;
 

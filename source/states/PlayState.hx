@@ -47,14 +47,14 @@ import states.stages.*;
 import states.stages.objects.*;
 
 #if LUA_ALLOWED
-import psychlua.*;
+import funkcode.*;
 #else
-import psychlua.LuaUtils;
-import psychlua.HScript;
+import funkcode.LuaUtils;
+import funkcode.HScript;
 #end
 
 #if HSCRIPT_ALLOWED
-import psychlua.HScript.HScriptInfos;
+import funkcode.HScript.HScriptInfos;
 import crowplexus.iris.Iris;
 import crowplexus.hscript.Expr.Error as IrisError;
 import crowplexus.hscript.Printer;
@@ -264,7 +264,7 @@ class PlayState extends MusicBeatState
 	#if LUA_ALLOWED public var luaArray:Array<FunkinLua> = []; #end
 
 	#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
-	private var luaDebugGroup:FlxTypedGroup<psychlua.DebugLuaText>;
+	private var luaDebugGroup:FlxTypedGroup<funkcode.DebugLuaText>;
 	#end
 	public var introSoundsSuffix:String = '';
 
@@ -408,7 +408,7 @@ class PlayState extends MusicBeatState
 		if(isPixelStage) introSoundsSuffix = '-pixel';
 
 		#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
-		luaDebugGroup = new FlxTypedGroup<psychlua.DebugLuaText>();
+		luaDebugGroup = new FlxTypedGroup<funkcode.DebugLuaText>();
 		luaDebugGroup.cameras = [camOther];
 		add(luaDebugGroup);
 		#end
@@ -705,14 +705,14 @@ class PlayState extends MusicBeatState
 
 	#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
 	public function addTextToDebug(text:String, color:FlxColor) {
-		var newText:psychlua.DebugLuaText = luaDebugGroup.recycle(psychlua.DebugLuaText);
+		var newText:funkcode.DebugLuaText = luaDebugGroup.recycle(funkcode.DebugLuaText);
 		newText.text = text;
 		newText.color = color;
 		newText.disableTime = 6;
 		newText.alpha = 1;
 		newText.setPosition(10, 8 - newText.height);
 
-		luaDebugGroup.forEachAlive(function(spr:psychlua.DebugLuaText) {
+		luaDebugGroup.forEachAlive(function(spr:funkcode.DebugLuaText) {
 			spr.y += newText.height + 2;
 		});
 		luaDebugGroup.add(newText);
@@ -3166,7 +3166,7 @@ class PlayState extends MusicBeatState
 		if (corruptionSystem != null)
 			corruptionSystem.cleanup();
 
-		if (psychlua.CustomSubstate.instance != null)
+		if (funkcode.CustomSubstate.instance != null)
 		{
 			closeSubState();
 			resetSubState();

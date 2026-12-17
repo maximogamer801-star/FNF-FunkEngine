@@ -9,7 +9,7 @@ import states.gallery.MusicPlayerState;
 import backend.Discord.DiscordClient;
 #end
 #if HSCRIPT_ALLOWED
-import psychlua.HScript;
+import funkcode.HScript;
 #end
 
 class GalleryScriptState extends MusicBeatState

@@ -1,15 +1,15 @@
-package psychlua;
+package funkcode;
 
 import flixel.FlxBasic;
 import objects.Character;
-import psychlua.LuaUtils;
-import psychlua.CustomSubstate;
+import funkcode.LuaUtils;
+import funkcode.CustomSubstate;
 import openfl.Lib;
 import options.GameplayChangersSubstate;
 import states.CreditsState;
 
 #if LUA_ALLOWED
-import psychlua.FunkinLua;
+import funkcode.FunkinLua;
 #end
 
 #if DISCORD_ALLOWED

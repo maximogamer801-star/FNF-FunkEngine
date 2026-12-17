@@ -26,7 +26,7 @@ import objects.Note;
 import objects.NoteSplash;
 
 #if HSCRIPT_ALLOWED
-import psychlua.HScript;
+import funkcode.HScript;
 import crowplexus.iris.Iris;
 import crowplexus.hscript.Expr.Error as IrisError;
 import crowplexus.hscript.Printer;

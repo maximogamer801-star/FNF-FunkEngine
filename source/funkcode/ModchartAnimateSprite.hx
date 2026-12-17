@@ -1,4 +1,4 @@
-package psychlua;
+package funkcode;
 
 #if flxanimate
 class ModchartAnimateSprite extends FlxAnimate

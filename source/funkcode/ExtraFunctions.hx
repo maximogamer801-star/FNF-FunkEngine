@@ -1,4 +1,4 @@
-package psychlua;
+package funkcode;
 
 import flixel.util.FlxSave;
 import openfl.utils.Assets;

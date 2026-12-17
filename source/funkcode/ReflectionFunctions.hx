@@ -1,4 +1,4 @@
-package psychlua;
+package funkcode;
 
 import Type.ValueType;
 import haxe.Constraints;
@@ -12,7 +12,7 @@ import substates.GameOverSubstate;
 
 class ReflectionFunctions
 {
-	static final instanceStr:Dynamic = "##PSYCHLUA_STRINGTOOBJ";
+	static final instanceStr:Dynamic = "##FUNKCODE_STRINGTOOBJ";
 	public static function implement(funk:FunkinLua)
 	{
 		var lua:State = funk.lua;

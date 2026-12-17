@@ -2,7 +2,7 @@ package states;
 
 import backend.MusicBeatState;
 #if HSCRIPT_ALLOWED
-import psychlua.HScript;
+import funkcode.HScript;
 #end
 #if sys
 import sys.FileSystem;
