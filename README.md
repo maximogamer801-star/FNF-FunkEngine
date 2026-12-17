@@ -38,83 +38,50 @@ Refer to [the build and scripting documentation](docs/BUILDING.md) for informati
 
 # Features
 
-## Attractive animated dialogue boxes:
+## Funk Engine 0.51 infrastructure
 
-![Animated Dialogue Boxes](docs/img/dialogue.gif)
+### Runtime coordination
+* Central lifecycle coordinator for engine configuration, diagnostics, memory tracking, and asset preload coordination.
+* Runtime version and configuration APIs through `FunkEngine`, `FunkVersion`, and `FunkConfig`.
+* Coordinated startup and shutdown behavior integrated with the existing Lime application lifecycle.
+* Existing paths, mods, gameplay states, Lua/HScript entry points, save names, and asset identifiers remain compatible.
 
-## New Main Menu
-* A brand new menu that makes your experience even better!
-![Main Menu](docs/img/MainMenu.png)
+### Asset preloading
+* Priority-aware preload queue for existing loading states.
+* Deduplicated, ordered asset scheduling while retaining the current worker pool and loaders.
+* Required song audio is queued before character and stage assets.
+* Optional priority levels are available without replacing the existing `Paths` API.
 
-## Mod Support
-* Probably one of the main points of this engine, you can code in .lua files outside of the source code, making your own weeks without even messing with the source!
-* Comes with a Mod Organizing/Disabling Menu.
-![Mod Support](docs/img/ModsMenu.png)
+### Memory and resource tracking
+* Ownership-aware tracking for loaded graphics and sounds.
+* Cache and runtime memory statistics through the existing resource infrastructure.
+* Resource ownership markers are released when gameplay states are destroyed.
+* Existing cache cleanup behavior remains responsible for actual asset release.
 
+### Diagnostics and reports
+* Structured diagnostics with unique IDs, severity, category, timestamps, subsystem, paths, resolution, and repeat counts.
+* Severity filtering and duplicate-suppression support.
+* Bounded in-memory diagnostic history.
+* TXT and JSON reports under `logs/`, with credential-like value redaction.
+* Crash and normal shutdown paths attempt to preserve diagnostic reports.
 
-## Atleast one change to every week:
-### Week 1:
-  * New Dad Left sing sprite
-  * Unused stage lights are now used
-  * Dad Battle has a spotlight effect for the breakdown
-### Week 2:
-  * Both BF and Skid & Pump does "Hey!" animations
-  * Thunders does a quick light flash and zooms the camera in slightly
-  * Added a quick transition/cutscene to Monster
-### Week 3:
-  * BF does "Hey!" during Philly Nice
-  * Blammed has a cool new colors flash during that sick part of the song
-### Week 4:
-  * Better hair physics for Mom/Boyfriend (Maybe even slightly better than Week 7's :eyes:)
-  * Henchmen die during all songs. Yeah :(
-### Week 5:
-  * Bottom Boppers and GF does "Hey!" animations during Cocoa and Eggnog
-  * On Winter Horrorland, GF bops her head slower in some parts of the song.
-### Week 6:
-  * On Thorns, the HUD is hidden during the cutscene
-  * Also there's the Background girls being spooky during the "Hey!" parts of the Instrumental
+### Haxe build station
+* Separate Haxe/OpenFL desktop build application that does not run inside the game.
+* Native Haxe/Lime process supervision with output capture and exit status.
+* Cancellation, bounded build history and logs, persistent records, and artifact verification.
+* Windows release monitoring for `export/release/windows/bin/FunkEngine.exe`.
 
-## Cool new Chart Editor changes and countless bug fixes
-![Chart Editor](docs/img/chart.png)
-* You can now chart "Event" notes, which are bookmarks that trigger specific actions that usually were hardcoded on the vanilla version of the game.
-* Your song's BPM can now have decimal values
-* You can manually adjust a Note's strum time if you're really going for milisecond precision
-* You can change a note's type on the Editor, it comes with five example types:
-  * Alt Animation: Forces an alt animation to play, useful for songs like Ugh/Stress
-  * Hey: Forces a "Hey" animation instead of the base Sing animation, if Boyfriend hits this note, Girlfriend will do a "Hey!" too.
-  * Hurt Notes: If Boyfriend hits this note, he plays a miss animation and loses some health.
-  * GF Sing: Rather than the character hitting the note and singing, Girlfriend sings instead.
-  * No Animation: Character just hits the note, no animation plays.
+### Public release catalog
+* The standalone build tool can query public releases from `maximogamer801-star/FNF-FunkEngine`.
+* Stable semantic-version releases are validated against the required `FunkEngine-source.zip` asset and SHA-256 digest.
+* Drafts, prereleases, unsupported tags, mismatched URLs, and unverified assets are rejected.
+* No API token or developer credential is embedded in the application.
 
-## Multiple editors to assist you in making your own Mod
-![Master Editor Menu](docs/img/editors.png)
-* Working both for Source code modding and Downloaded builds!
+### Compatibility and testing
+* Existing gameplay, charts, songs, character/stage data, mod directories, Lua/HScript scripts, and save stores are preserved.
+* Desktop build tooling is isolated from mobile and web gameplay targets.
+* Focused Haxe infrastructure tests cover resource ownership, preload priority and cancellation, diagnostics, report sanitization, and build-history behavior.
 
-## Story mode menu rework:
-![Story Mode Menu](docs/img/storymode.png)
-* Added a different BG to every song (less Tutorial)
-* All menu characters are now in individual spritesheets, makes modding it easier.
-
-## Credits menu
-![Credits Menu](docs/img/credits.png)
-* You can add a head icon, name, description and a Redirect link for when the player presses Enter while the item is currently selected.
-
-## Awards/Achievements
-* The engine comes with 16 example achievements that you can mess with and learn how it works (Check Achievements.hx and search for "checkForAchievement" on PlayState.hx)
-![Achievements](docs/img/Achievements.png)
-
-## Options menu:
-* You can change Note colors, Delay and Combo Offset, Controls and Preferences there.
- * On Preferences you can toggle Downscroll, Middlescroll, Anti-Aliasing, Framerate, Low Quality, Note Splashes, Flashing Lights, etc.
-![Options](docs/img/Options.png)
-
-## Other gameplay features:
-* When the enemy hits a note, their strum note also glows.
-* Lag doesn't impact the camera movement and player icon scaling anymore.
-* Some stuff based on Week 7's changes has been put in (Background colors on Freeplay, Note splashes)
-* You can reset your Score on Freeplay/Story Mode by pressing Reset button.
-* You can listen to a song or adjust Scroll Speed/Damage taken/etc. on Freeplay by pressing Space.
-* You can enable "Combo Stacking" in Gameplay Options. This causes the combo sprites to just be one sprite with an animation rather than sprites spawning each note hit.
-
+> The public build station is currently a release-catalog prototype. It does not yet download and compile the engine, provision a Haxe/MSVC environment, install or update the game, create shortcuts, or provide rollback.
 
 #### Funk Engine, based on Friday Night Funkin'
